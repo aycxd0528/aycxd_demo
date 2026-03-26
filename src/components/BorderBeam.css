@@ -1,0 +1,107 @@
+.border-beam-container {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--beam-border-radius, 12px);
+}
+
+/* 按钮本体 - 纯色背景，无发光 */
+.border-beam-body {
+  position: absolute;
+  inset: 0;
+  background-color: #09090b; /* zinc-950 */
+  z-index: 10;
+}
+
+/* 默认边框 */
+.border-beam-default-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #27272a; /* zinc-800 */
+  border-radius: var(--beam-border-radius, 12px);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Hover 时的流光边框层 */
+.border-beam-glow-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.border-beam-container:hover .border-beam-glow-wrapper {
+  opacity: 1;
+}
+
+/* 流光动画 */
+.border-beam-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--beam-border-radius, 12px);
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    var(--beam-color-from, #00ffff) 0deg,
+    var(--beam-color-to, #1d4ed8) 90deg,
+    var(--beam-color-from, #00ffff) 180deg,
+    var(--beam-color-to, #1d4ed8) 270deg,
+    var(--beam-color-from, #00ffff) 360deg
+  );
+  animation: border-beam-spin var(--beam-duration, 3s) linear infinite;
+}
+
+/* 遮罩层 - 只露出边框缝隙 */
+.border-beam-mask {
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--beam-border-radius, 12px) - 1px);
+  background-color: #09090b; /* zinc-950 */
+}
+
+/* 柔和光晕效果 */
+.border-beam-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--beam-border-radius, 12px) + 4px);
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    var(--beam-color-from, #00ffff) 0deg,
+    var(--beam-color-to, #1d4ed8) 90deg,
+    var(--beam-color-from, #00ffff) 180deg,
+    var(--beam-color-to, #1d4ed8) 270deg,
+    var(--beam-color-from, #00ffff) 360deg
+  );
+  filter: blur(8px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.border-beam-container:hover .border-beam-halo {
+  opacity: 0.3;
+}
+
+/* 内容层 */
+.border-beam-content {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  white-space: nowrap;
+}
+
+/* 旋转动画 */
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
